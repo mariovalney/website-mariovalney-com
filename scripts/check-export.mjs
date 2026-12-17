@@ -91,6 +91,21 @@ if (extra.length > 0) {
   problems.push(`sitemap.xml lists URLs with no exported page: ${extra.join(', ')}`)
 }
 
+// A share card the HTML points at but the export does not contain shows up as a link preview with
+// no image, which nobody sees until the link is posted somewhere.
+for (const route of exported) {
+  const html = readFileSync(
+    join(OUT, route === '/' ? 'index.html' : `${route.slice(1)}.html`),
+    'utf8',
+  )
+  for (const [, content] of html.matchAll(/<meta property="og:image" content="([^"]+)"/g)) {
+    const { pathname } = new URL(content)
+    if (!existsSync(join(OUT, pathname))) {
+      problems.push(`${route} points og:image at ${pathname}, which is not in out/.`)
+    }
+  }
+}
+
 const robots = readFileSync(join(OUT, 'robots.txt'), 'utf8')
 if (!robots.includes('/sitemap.xml')) {
   problems.push('robots.txt does not point at the sitemap.')

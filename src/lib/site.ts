@@ -38,6 +38,15 @@ export const SITE = {
   url: resolveSiteUrl(),
   /** First year of the copyright range in the footer. The second is the build year. */
   copyrightFrom: 1992,
+  /**
+   * Profiles that are the same person as this site, for the `sameAs` of the JSON-LD. Not copy:
+   * the icons in the header come from the dictionaries, and only two of these have one.
+   */
+  profiles: [
+    'https://github.com/mariovalney',
+    'https://www.linkedin.com/in/mariovalney/',
+    'https://profiles.wordpress.org/mariovalney/',
+  ],
 } as const
 
 /**
