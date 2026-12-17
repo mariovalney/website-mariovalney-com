@@ -23,6 +23,16 @@ export interface ExperienceEntry {
   tags: string[]
 }
 
+/** A case of selected work, told in three fixed parts. */
+export interface CaseEntry {
+  period: string
+  title: string
+  problem: string
+  solution: string
+  outcome: string
+  tags: string[]
+}
+
 export interface ProjectEntry {
   name: string
   /** A number a reader can go and check at `url`. Never an estimate, never rounded up. */
@@ -77,7 +87,11 @@ export interface SiteContent {
   hero: { name: string; role: string; tagline: string }
   about: Section & { paragraphs: string[] }
   /** Selected work, without client names: the problem, what was done and what changed. */
-  cases: Section & { entries: ExperienceEntry[] }
+  cases: Section & {
+    /** Labels of the three parts, the same for every case. */
+    labels: { problem: string; solution: string; outcome: string }
+    entries: CaseEntry[]
+  }
   experience: Section & { entries: ExperienceEntry[] }
   projects: Section & { entries: ProjectEntry[] }
   privacy: LegalPageContent

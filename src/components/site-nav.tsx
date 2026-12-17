@@ -7,9 +7,10 @@ import { cn } from '@/lib/utils'
 /**
  * The section navigation, and the only client component in the project.
  *
- * On a desktop screen the section headings are hidden, so this list is what tells the reader
- * where they are. Without JavaScript the links stay ordinary anchors that still work; only the
- * active marker is lost, which is why the marker is never the sole indication of anything.
+ * On a desktop screen it sits in the sticky column, so it is what tells the reader where they are
+ * once a section heading has scrolled away. Without JavaScript the links stay ordinary anchors that
+ * still work; only the active marker is lost, which is why the marker is never the sole indication
+ * of anything.
  */
 export function SiteNav({ sections, label }: { sections: Section[]; label: string }) {
   const [active, setActive] = useState(sections[0]?.id ?? '')
