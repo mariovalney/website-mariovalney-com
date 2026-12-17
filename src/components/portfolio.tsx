@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
-import { EntryList, EntryRow, TagList } from '@/components/entry-list'
+import { CaseList } from '@/components/case-list'
+import { ExperienceTimeline } from '@/components/experience-timeline'
+import { OpenSourceGrid } from '@/components/open-source-grid'
 import { PersonJsonLd } from '@/components/person-json-ld'
 import { SiteNav } from '@/components/site-nav'
 import { Container } from '@/components/ui/container'
 import { SocialIcon } from '@/components/ui/social-icon'
-import type { ExperienceEntry, Section, SiteContent } from '@/content/types'
+import type { Section, SiteContent } from '@/content/types'
 import { LOCALES, otherLocale, PRIVACY_ROUTES, SITE } from '@/lib/site'
 
 /**
@@ -101,36 +103,15 @@ export function Portfolio({ content }: { content: SiteContent }) {
           </SectionShell>
 
           <SectionShell section={content.cases}>
-            <HistoryList entries={content.cases.entries} />
+            <CaseList cases={content.cases} />
           </SectionShell>
 
           <SectionShell section={content.experience}>
-            <HistoryList entries={content.experience.entries} />
+            <ExperienceTimeline entries={content.experience.entries} />
           </SectionShell>
 
           <SectionShell section={content.projects}>
-            <EntryList>
-              {content.projects.entries.map((entry) => (
-                <EntryRow key={entry.name} period={entry.metric ?? ''}>
-                  <h3 className="text-base leading-tight font-medium text-fg-primary">
-                    {entry.url ? (
-                      <a
-                        href={entry.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="hover:underline focus-visible:underline"
-                      >
-                        {entry.name}
-                      </a>
-                    ) : (
-                      entry.name
-                    )}
-                  </h3>
-                  <p className="mt-2 text-sm leading-normal">{entry.description}</p>
-                  <TagList tags={entry.tags} />
-                </EntryRow>
-              ))}
-            </EntryList>
+            <OpenSourceGrid entries={content.projects.entries} />
           </SectionShell>
 
           <footer className="max-w-md pb-16 text-sm text-fg-muted lg:pb-24">
@@ -155,45 +136,10 @@ export function Portfolio({ content }: { content: SiteContent }) {
   )
 }
 
-/** Rows of dated work: the experience list, and the cases, which share its shape. */
-function HistoryList({ entries }: { entries: ExperienceEntry[] }) {
-  return (
-    <EntryList>
-      {entries.map((entry) => (
-        <EntryRow key={`${entry.period}-${entry.title}`} period={entry.period}>
-          <h3 className="text-base leading-tight font-medium text-fg-primary">
-            {entry.company ? `${entry.title} · ${entry.company}` : entry.title}
-          </h3>
-
-          {entry.roles ? (
-            <ol className="mt-1 space-y-0.5">
-              {entry.roles.map((role) => (
-                <li key={role.role} className="text-sm text-fg-muted">
-                  {role.role}, {role.period}
-                </li>
-              ))}
-            </ol>
-          ) : null}
-
-          <div className="mt-2 space-y-2">
-            {entry.description.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)} className="text-sm leading-normal">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <TagList tags={entry.tags} />
-        </EntryRow>
-      ))}
-    </EntryList>
-  )
-}
-
 /**
- * A section of the scrolling column. The heading bar is sticky and blurred below `lg` and
- * screen-reader-only above it, where the side navigation already names the section. It is the
- * choice that keeps the reading column free of headings.
+ * A section of the scrolling column, under a visible heading. Below `lg` the heading bar is sticky
+ * and blurred, because there is no side navigation to say where the reader is; from `lg` it sits
+ * in the flow with a hairline that runs to the edge of the column.
  */
 function SectionShell({ section, children }: { section: Section; children: ReactNode }) {
   return (
@@ -202,13 +148,14 @@ function SectionShell({ section, children }: { section: Section; children: React
       aria-labelledby={`${section.id}-heading`}
       className="mb-16 scroll-mt-16 md:mb-24 lg:mb-28 lg:scroll-mt-24"
     >
-      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-bg-base/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:mx-auto lg:w-full lg:px-0 lg:py-0">
+      <div className="sticky top-0 z-20 -mx-6 mb-6 flex w-screen items-center gap-4 bg-bg-base/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-8 lg:w-full lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
         <h2
           id={`${section.id}-heading`}
           className="text-sm font-bold tracking-widest text-fg-primary uppercase"
         >
           {section.heading}
         </h2>
+        <span aria-hidden="true" className="hidden h-px flex-1 bg-border lg:block" />
       </div>
       {children}
     </section>

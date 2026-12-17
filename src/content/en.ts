@@ -35,35 +35,39 @@ export const en: SiteContent = {
   cases: {
     id: 'projects',
     heading: 'Projects',
+    labels: { problem: 'Problem', solution: 'What I did', outcome: 'What changed' },
     entries: [
       {
         period: '2026',
         title: 'Single sign-on and an API for the ecosystem',
-        description: [
+        problem:
           'Every internal application had to handle sign-in, password recovery and permissions on its own.',
+        solution:
           'I designed an SSO on the OAuth 2.0 authorization code flow and an admin API with permissions per application, agency and client. Each endpoint is documented in the wiki, in sync with the code, and a Next.js package implements the sign-in for new applications.',
+        outcome:
           'A new application joins the ecosystem by consuming a documented contract, without reimplementing authentication.',
-        ],
         tags: ['SSO', 'OAuth 2.0', 'APIs', 'Next.js', 'Documentation'],
       },
       {
         period: '2026',
         title: 'Company data and systems in Claude through MCP',
-        description: [
+        problem:
           'Audience, population and out-of-home media data lived in the data lake, within reach of whoever writes SQL.',
+        solution:
           'I connected the data lake, the wiki, the task manager and monitoring to Claude as MCP connectors, along with tools to notify people on Teams and send documents for signature. The data lake tools are n8n workflows behind an authentication proxy, written to a naming and description standard I documented so Claude picks the right one.',
+        outcome:
           'People who do not code ask Claude in plain language and get answers from the official data, with the data dictionary defining what each column means.',
-        ],
         tags: ['MCP', 'Claude', 'n8n', 'PostgreSQL', 'Data lake'],
       },
       {
         period: '2026',
         title: 'Software development with AI agents',
-        description: [
+        problem:
           'AI agents write code faster than anyone can review it, and without project instructions they repeat the same mistakes.',
+        solution:
           'I wrote a skill that audits a repository and builds the instruction layer for Claude Code (CLAUDE.md, conventions and per-project skills), and a VS Code extension to approve or reject each change an agent made, apart from what is staged in git.',
+        outcome:
           'Repositories carry their own rules for the agent, and what it changed is reviewed change by change before the commit.',
-        ],
         tags: ['Claude Code', 'AI agents', 'Skills', 'VS Code', 'TypeScript'],
       },
     ],

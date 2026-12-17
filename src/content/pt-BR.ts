@@ -35,35 +35,39 @@ export const ptBR: SiteContent = {
   cases: {
     id: 'projetos',
     heading: 'Projetos',
+    labels: { problem: 'Problema', solution: 'O que fiz', outcome: 'O que mudou' },
     entries: [
       {
         period: '2026',
         title: 'Login único e API para o ecossistema',
-        description: [
+        problem:
           'Cada aplicação interna precisava resolver login, recuperação de senha e permissões por conta própria.',
+        solution:
           'Desenhei um SSO sobre o authorization code do OAuth 2.0 e uma API administrativa com permissões por aplicação, agência e cliente. Cada endpoint está documentado na wiki, em sincronia com o código, e um pacote para Next.js implementa o login nas aplicações novas.',
+        outcome:
           'Uma aplicação nova entra no ecossistema consumindo um contrato documentado, sem reimplementar autenticação.',
-        ],
         tags: ['SSO', 'OAuth 2.0', 'APIs', 'Next.js', 'Documentação'],
       },
       {
         period: '2026',
         title: 'Dados e sistemas da empresa no Claude por MCP',
-        description: [
+        problem:
           'Os dados de audiência, população e mídia exterior estavam no datalake, ao alcance de quem escreve SQL.',
+        solution:
           'Conectei o datalake, a wiki, o gerenciador de tarefas e o monitoramento ao Claude como conectores MCP, junto com ferramentas para notificar no Teams e enviar documentos para assinatura. As ferramentas do datalake são workflows n8n atrás de um proxy de autenticação, escritas segundo um padrão de nome e descrição que documentei para o Claude escolher a certa.',
+        outcome:
           'Quem não programa pergunta ao Claude em português e recebe a resposta a partir dos dados oficiais, com o dicionário de dados definindo o que cada coluna significa.',
-        ],
         tags: ['MCP', 'Claude', 'n8n', 'PostgreSQL', 'Datalake'],
       },
       {
         period: '2026',
         title: 'Desenvolvimento com agentes de IA',
-        description: [
+        problem:
           'Agentes de IA escrevem código mais rápido do que alguém consegue revisar, e sem instruções do projeto repetem os mesmos erros.',
+        solution:
           'Escrevi uma skill que audita um repositório e monta a camada de instruções para o Claude Code (CLAUDE.md, convenções e skills por projeto), e uma extensão do VS Code para aprovar ou rejeitar cada mudança do agente, separada do stage do git.',
+        outcome:
           'Os repositórios trazem as próprias regras para o agente, e o que ele mudou é revisado mudança por mudança antes do commit.',
-        ],
         tags: ['Claude Code', 'Agentes de IA', 'Skills', 'VS Code', 'TypeScript'],
       },
     ],
