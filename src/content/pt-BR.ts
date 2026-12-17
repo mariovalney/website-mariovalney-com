@@ -9,27 +9,63 @@ export const ptBR: SiteContent = {
   locale: 'pt-BR',
 
   meta: {
-    title: 'Mário Valney',
+    title: 'Mário Valney | Sistemas corporativos, integrações e IA',
     description:
-      'Fundador e Head de TI. Mais de dez anos entre escrever software e responder pelos times e pela operação que o sustentam.',
+      'Fundador e CTO. Implemento, customizo e integro sistemas corporativos: ERP, CRM, wiki interna e IA. Cerca de 15 anos de experiência com desenvolvimento.',
   },
 
   hero: {
     name: 'Mário Valney',
-    role: 'Fundador e Head de TI',
-    tagline:
-      'Lidero engenharia e produto sem abandonar a abordagem técnica. São mais de dez anos entregando valor nas duas pontas.',
+    role: 'Fundador e CTO',
+    tagline: 'Implemento, customizo e integro sistemas corporativos: ERP, CRM, wiki interna e IA.',
   },
 
   about: {
     id: 'sobre',
     heading: 'Sobre',
     paragraphs: [
-      'Software é mais que código. Ele existe para atender uma necessidade e resolver um problema, e é essa leitura que sustenta tanto escrever o sistema quanto decidir o que vale construir.',
-      'Comecei escrevendo código e passei a responder pelo conjunto: de dois a três times de desenvolvimento ao mesmo tempo, com escopo, prazo e orçamento, e depois a operação de TI inteira. Produto é feito, gerido e usado por pessoas, e entender quem está envolvido pesa tanto quanto a decisão técnica.',
-      'Decisão técnica que ignora custo é meia decisão. Fui atrás da outra metade: gestão estratégica de TI na FGV, gerência de projetos alinhada ao PMI, e matemática financeira, contabilidade e análise de viabilidade econômica de projetos na Saint Paul.',
-      'Continuo com a mão na massa. Contribuo com o WordPress desde 2012, com código aceito no core, e hoje curso pós em engenharia de software para IA aplicada.',
-      'Também sou piloto privado. Voar é trabalhar sob pressão, gerir risco, planejar e comunicar com clareza, e nada disso fica no hangar.',
+      'Tenho cerca de 15 anos de experiência com desenvolvimento. Passei os últimos cinco em soluções corporativas, inclusive na liderança de uma área de projetos e processos.',
+      'Hoje trabalho em um ecossistema com ERP, CRM e wiki interna para uma empresa de marketing e publicidade. Implemento e customizo esses sistemas, construo as integrações e automações entre eles e os conecto a assistentes de IA por MCP (Model Context Protocol).',
+      'Levo o custo em conta nas decisões técnicas. Para fazer isso melhor, estudei gestão estratégica de TI na FGV, gerência de projetos alinhada ao PMI, e matemática financeira, contabilidade e análise de viabilidade econômica de projetos na Saint Paul.',
+      'Continuo escrevendo código. Contribuo com o WordPress desde 2012 e curso pós-graduação em engenharia de software para IA aplicada.',
+      'Também sou piloto privado.',
+    ],
+  },
+
+  cases: {
+    id: 'projetos',
+    heading: 'Projetos',
+    entries: [
+      {
+        period: '2026',
+        title: 'Login único e API para o ecossistema',
+        description: [
+          'Cada aplicação interna precisava resolver login, recuperação de senha e permissões por conta própria.',
+          'Desenhei um SSO sobre o authorization code do OAuth 2.0 e uma API administrativa com permissões por aplicação, agência e cliente. Cada endpoint está documentado na wiki, em sincronia com o código, e um pacote para Next.js implementa o login nas aplicações novas.',
+          'Uma aplicação nova entra no ecossistema consumindo um contrato documentado, sem reimplementar autenticação.',
+        ],
+        tags: ['SSO', 'OAuth 2.0', 'APIs', 'Next.js', 'Documentação'],
+      },
+      {
+        period: '2026',
+        title: 'Dados e sistemas da empresa no Claude por MCP',
+        description: [
+          'Os dados de audiência, população e mídia exterior estavam no datalake, ao alcance de quem escreve SQL.',
+          'Conectei o datalake, a wiki, o gerenciador de tarefas e o monitoramento ao Claude como conectores MCP, junto com ferramentas para notificar no Teams e enviar documentos para assinatura. As ferramentas do datalake são workflows n8n atrás de um proxy de autenticação, escritas segundo um padrão de nome e descrição que documentei para o Claude escolher a certa.',
+          'Quem não programa pergunta ao Claude em português e recebe a resposta a partir dos dados oficiais, com o dicionário de dados definindo o que cada coluna significa.',
+        ],
+        tags: ['MCP', 'Claude', 'n8n', 'PostgreSQL', 'Datalake'],
+      },
+      {
+        period: '2026',
+        title: 'Desenvolvimento com agentes de IA',
+        description: [
+          'Agentes de IA escrevem código mais rápido do que alguém consegue revisar, e sem instruções do projeto repetem os mesmos erros.',
+          'Escrevi uma skill que audita um repositório e monta a camada de instruções para o Claude Code (CLAUDE.md, convenções e skills por projeto), e uma extensão do VS Code para aprovar ou rejeitar cada mudança do agente, separada do stage do git.',
+          'Os repositórios trazem as próprias regras para o agente, e o que ele mudou é revisado mudança por mudança antes do commit.',
+        ],
+        tags: ['Claude Code', 'Agentes de IA', 'Skills', 'VS Code', 'TypeScript'],
+      },
     ],
   },
 
@@ -39,16 +75,18 @@ export const ptBR: SiteContent = {
     entries: [
       {
         period: 'jul 2026 até agora',
-        title: 'Fundador',
-        description: ['Em construção.'],
-        tags: [],
+        title: 'Fundador e CTO',
+        description: [
+          'Implemento, customizo e desenvolvo soluções em um ecossistema com ERP, CRM e wiki interna. Cuido também das integrações entre os sistemas, das automações, dos fluxos de desenvolvimento de software e do acesso de assistentes de IA por MCP.',
+        ],
+        tags: ['ERP', 'CRM', 'Integrações', 'Automação', 'IA', 'MCP'],
       },
       {
         period: 'out 2021 - jul 2026',
         title: 'IT Manager',
-        company: 'Fortesec',
+        company: 'Securitizadora',
         description: [
-          'Responsável pela operação de TI e pelo time de desenvolvimento, em São Paulo, por quase cinco anos: pessoas, prioridades e os projetos da área.',
+          'Responsável pela operação de TI, pelo time de desenvolvimento e pela área de projetos e processos, em São Paulo, por quase cinco anos.',
         ],
         tags: [
           'Liderança de time',
@@ -66,7 +104,7 @@ export const ptBR: SiteContent = {
           { role: 'Software Engineer', period: 'set 2016 - mai 2020' },
         ],
         description: [
-          'De dois a três times de desenvolvimento ao mesmo tempo, respondendo por escopo, prazo e orçamento. Acumulei product owner, refinando e descobrindo funcionalidade junto com o cliente.',
+          'De dois a três times de desenvolvimento ao mesmo tempo, respondendo por escopo, prazo e orçamento. Também fui product owner, refinando e descobrindo funcionalidades com o cliente.',
           'Antes disso, quase quatro anos como desenvolvedor fullstack, com Docker, AWS, Terraform, Magento e WordPress, em Java, PHP, TypeScript, JavaScript e Ruby.',
           'Entre os clientes: Avon (Natura &Co), Onyx Card e Grupo JCPM.',
         ],
@@ -104,10 +142,25 @@ export const ptBR: SiteContent = {
     heading: 'Open Source',
     entries: [
       {
+        name: 'Agent Code Review',
+        description:
+          'Extensão do VS Code para aprovar ou rejeitar, uma a uma, as mudanças que um agente de IA fez no código, separada do stage do git. Funciona com qualquer agente, porque compara os arquivos com o último commit.',
+        url: 'https://github.com/mariovalney/vscode-agent-code-review',
+        tags: ['Agentes de IA', 'VS Code', 'TypeScript'],
+      },
+      {
+        name: 'Outlook Attachments MCP',
+        metric: '21 ferramentas',
+        description:
+          'Servidor MCP remoto e multiusuário para Microsoft 365, derivado do outlook-assistant. Cada pessoa entra com a própria conta Microsoft e o Claude lê e-mails, anexos, agenda e contatos pelo Microsoft Graph, sem nada guardado no servidor.',
+        url: 'https://github.com/mariovalney/outlook-attachments-mcp',
+        tags: ['MCP', 'OAuth', 'Microsoft Graph'],
+      },
+      {
         name: 'CF7 to Webhook',
         metric: '30 mil instalações ativas',
         description:
-          'Liga formulários do Contact Form 7 a qualquer webhook, e por tabela ao Zapier e afins. Está no repositório oficial do WordPress, com 51 avaliações, todas de cinco estrelas.',
+          'Envia os formulários do Contact Form 7 para qualquer webhook, inclusive Zapier e serviços parecidos. Está no diretório oficial de plugins do WordPress, com 53 avaliações, todas de cinco estrelas.',
         url: 'https://wordpress.org/plugins/cf7-to-zapier/',
         tags: ['WordPress', 'PHP'],
       },
@@ -224,6 +277,11 @@ export const ptBR: SiteContent = {
     { label: 'GitHub', href: 'https://github.com/mariovalney', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mariovalney/', icon: 'linkedin' },
   ],
+
+  contact: {
+    label: 'E-mail:',
+    email: 'contato@mariovalney.com',
+  },
 
   ui: {
     navLabel: 'Seções desta página',
