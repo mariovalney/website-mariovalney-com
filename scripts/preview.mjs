@@ -50,6 +50,9 @@ function legacyRedirect(pathname) {
   return null
 }
 
+/** The share cards, exported with no extension. nginx/default.conf gives them the same type. */
+const OG_IMAGE = /\/opengraph-image-[a-z0-9]+$/
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -110,7 +113,8 @@ createServer((req, res) => {
   const target = file ?? join(OUT, '404.html')
   const status = file ? 200 : 404
 
-  res.writeHead(status, { 'Content-Type': TYPES[extname(target)] || 'application/octet-stream' })
+  const type = OG_IMAGE.test(target) ? 'image/png' : TYPES[extname(target)]
+  res.writeHead(status, { 'Content-Type': type || 'application/octet-stream' })
   createReadStream(target).pipe(res)
 }).listen(PORT, () => {
   console.warn(`Preview of out/ on http://localhost:${PORT}`)

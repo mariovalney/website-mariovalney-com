@@ -8,27 +8,64 @@ export const en: SiteContent = {
   locale: 'en',
 
   meta: {
-    title: 'Mário Valney',
+    title: 'Mário Valney | Corporate systems, integrations and AI',
     description:
-      'Founder and Head of IT. More than ten years between writing software and answering for the teams and the operation that keep it running.',
+      'Founder and CTO. I implement, customize and integrate corporate systems: ERP, CRM, internal wikis and AI. About 15 years of development experience.',
   },
 
   hero: {
     name: 'Mário Valney',
-    role: 'Founder and Head of IT',
+    role: 'Founder and CTO',
     tagline:
-      'I lead engineering and product without letting go of the technical side. Over ten years delivering value on both ends.',
+      'I implement, customize and integrate corporate systems: ERP, CRM, internal wikis and AI.',
   },
 
   about: {
     id: 'about',
     heading: 'About',
     paragraphs: [
-      'Software is more than code. It exists to meet a need and solve a problem, and that reading is what carries through both writing the system and deciding what is worth building.',
-      'I started by writing code and moved on to answering for the whole: two to three development teams at once, with scope, schedule and budget, and later an entire IT operation. Products are built, managed and used by people, and understanding everyone involved weighs as much as the technical call.',
-      'A technical decision that ignores cost is half a decision. I went after the other half: strategic IT management at FGV, PMI-aligned project management, and financial mathematics, accounting and economic feasibility analysis of investment projects at Saint Paul.',
-      'I am still hands on. I have contributed to WordPress since 2012, with code merged into core, and I am currently taking a postgraduate degree in software engineering for applied AI.',
-      'I am also a private pilot. Flying is working under pressure, managing risk, planning and communicating clearly, and none of that stays at the airfield.',
+      'I have about 15 years of development experience. I have spent the last five on corporate solutions, including leading a projects and processes department.',
+      'I currently work on an ecosystem with ERP, CRM and an internal wiki for a marketing and advertising company. I implement and customize these systems, build the integrations and automations between them, and connect them to AI assistants through MCP (Model Context Protocol).',
+      'I take cost into account in technical decisions. To do that better, I studied strategic IT management at FGV, PMI-aligned project management, and financial mathematics, accounting and economic feasibility analysis at Saint Paul.',
+      'I still write code. I have contributed to WordPress since 2012, and I am taking a postgraduate degree in software engineering for applied AI.',
+      'I am also a private pilot.',
+    ],
+  },
+
+  cases: {
+    id: 'projects',
+    heading: 'Projects',
+    entries: [
+      {
+        period: '2026',
+        title: 'Single sign-on and an API for the ecosystem',
+        description: [
+          'Every internal application had to handle sign-in, password recovery and permissions on its own.',
+          'I designed an SSO on the OAuth 2.0 authorization code flow and an admin API with permissions per application, agency and client. Each endpoint is documented in the wiki, in sync with the code, and a Next.js package implements the sign-in for new applications.',
+          'A new application joins the ecosystem by consuming a documented contract, without reimplementing authentication.',
+        ],
+        tags: ['SSO', 'OAuth 2.0', 'APIs', 'Next.js', 'Documentation'],
+      },
+      {
+        period: '2026',
+        title: 'Company data and systems in Claude through MCP',
+        description: [
+          'Audience, population and out-of-home media data lived in the data lake, within reach of whoever writes SQL.',
+          'I connected the data lake, the wiki, the task manager and monitoring to Claude as MCP connectors, along with tools to notify people on Teams and send documents for signature. The data lake tools are n8n workflows behind an authentication proxy, written to a naming and description standard I documented so Claude picks the right one.',
+          'People who do not code ask Claude in plain language and get answers from the official data, with the data dictionary defining what each column means.',
+        ],
+        tags: ['MCP', 'Claude', 'n8n', 'PostgreSQL', 'Data lake'],
+      },
+      {
+        period: '2026',
+        title: 'Software development with AI agents',
+        description: [
+          'AI agents write code faster than anyone can review it, and without project instructions they repeat the same mistakes.',
+          'I wrote a skill that audits a repository and builds the instruction layer for Claude Code (CLAUDE.md, conventions and per-project skills), and a VS Code extension to approve or reject each change an agent made, apart from what is staged in git.',
+          'Repositories carry their own rules for the agent, and what it changed is reviewed change by change before the commit.',
+        ],
+        tags: ['Claude Code', 'AI agents', 'Skills', 'VS Code', 'TypeScript'],
+      },
     ],
   },
 
@@ -38,16 +75,18 @@ export const en: SiteContent = {
     entries: [
       {
         period: 'Jul 2026 to now',
-        title: 'Founder',
-        description: ['Under construction.'],
-        tags: [],
+        title: 'Founder and CTO',
+        description: [
+          'I implement, customize and develop solutions in an ecosystem with ERP, CRM and an internal wiki. I also handle the integrations between these systems, automations, software development workflows and access for AI assistants through MCP.',
+        ],
+        tags: ['ERP', 'CRM', 'Integrations', 'Automation', 'AI', 'MCP'],
       },
       {
         period: 'Oct 2021 - Jul 2026',
         title: 'IT Manager',
-        company: 'Fortesec',
+        company: 'Securitization company',
         description: [
-          'Answerable for the IT operation and the development team, in São Paulo, for close to five years: people, priorities and the projects of the area.',
+          'Responsible for IT operations, the development team and the projects and processes department, in São Paulo, for almost five years.',
         ],
         tags: [
           'Team leadership',
@@ -65,8 +104,8 @@ export const en: SiteContent = {
           { role: 'Software Engineer', period: 'Sep 2016 - May 2020' },
         ],
         description: [
-          'Two to three development teams at once, answering for scope, schedule and budget. I doubled as product owner, refining and discovering features alongside the client.',
-          'Before that, close to four years as a fullstack developer with Docker, AWS, Terraform, Magento and WordPress, in Java, PHP, TypeScript, JavaScript and Ruby.',
+          'I managed two to three development teams at once and was responsible for scope, schedule and budget. I was also product owner, refining and discovering features with the client.',
+          'Before that, almost four years as a full-stack developer with Docker, AWS, Terraform, Magento and WordPress, in Java, PHP, TypeScript, JavaScript and Ruby.',
           'Clients included Avon (Natura &Co), Onyx Card and Grupo JCPM.',
         ],
         tags: [
@@ -83,7 +122,7 @@ export const en: SiteContent = {
         period: 'Jul 2013 - Jun 2015',
         title: 'Front-End Developer',
         company: 'O POVO',
-        description: ['Front-end for the media group digital products, in Fortaleza.'],
+        description: ["Front-end for the media group's digital products, in Fortaleza."],
         tags: ['Front-end', 'JavaScript', 'CSS'],
       },
       {
@@ -101,10 +140,25 @@ export const en: SiteContent = {
     heading: 'Open Source',
     entries: [
       {
+        name: 'Agent Code Review',
+        description:
+          'A VS Code extension to approve or reject, one by one, the changes an AI agent made to the code, apart from what is staged in git. It works with any agent, because it compares the files with the last commit.',
+        url: 'https://github.com/mariovalney/vscode-agent-code-review',
+        tags: ['AI agents', 'VS Code', 'TypeScript'],
+      },
+      {
+        name: 'Outlook Attachments MCP',
+        metric: '21 tools',
+        description:
+          'A remote, multi-user MCP server for Microsoft 365, derived from outlook-assistant. Each person signs in with their own Microsoft account and Claude reads email, attachments, calendar and contacts through Microsoft Graph, with nothing stored on the server.',
+        url: 'https://github.com/mariovalney/outlook-attachments-mcp',
+        tags: ['MCP', 'OAuth', 'Microsoft Graph'],
+      },
+      {
         name: 'CF7 to Webhook',
         metric: '30,000 active installs',
         description:
-          'Connects Contact Form 7 submissions to any webhook, and through that to Zapier and the like. Published on the official WordPress repository, with 51 reviews, all five stars.',
+          'Sends Contact Form 7 submissions to any webhook, including Zapier and similar services. Published in the official WordPress plugin directory, with 53 reviews, all five stars.',
         url: 'https://wordpress.org/plugins/cf7-to-zapier/',
         tags: ['WordPress', 'PHP'],
       },
@@ -221,6 +275,11 @@ export const en: SiteContent = {
     { label: 'GitHub', href: 'https://github.com/mariovalney', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mariovalney/', icon: 'linkedin' },
   ],
+
+  contact: {
+    label: 'Email:',
+    email: 'contato@mariovalney.com',
+  },
 
   ui: {
     navLabel: 'Page sections',

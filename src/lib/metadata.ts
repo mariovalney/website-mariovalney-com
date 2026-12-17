@@ -53,7 +53,11 @@ export function metadataFor(content: SiteContent, page?: PageHead): Metadata {
       locale: locale.ogLocale,
       alternateLocale: other.ogLocale,
     },
-    twitter: { card: 'summary_large_image' },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+    },
   }
 }
 

@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
 import { EntryList, EntryRow, TagList } from '@/components/entry-list'
+import { PersonJsonLd } from '@/components/person-json-ld'
 import { SiteNav } from '@/components/site-nav'
 import { Container } from '@/components/ui/container'
 import { SocialIcon } from '@/components/ui/social-icon'
-import type { Section, SiteContent } from '@/content/types'
+import type { ExperienceEntry, Section, SiteContent } from '@/content/types'
 import { LOCALES, otherLocale, PRIVACY_ROUTES, SITE } from '@/lib/site'
 
 /**
@@ -15,7 +16,7 @@ import { LOCALES, otherLocale, PRIVACY_ROUTES, SITE } from '@/lib/site'
  * side navigation to say where the reader is.
  */
 export function Portfolio({ content }: { content: SiteContent }) {
-  const sections = [content.about, content.experience, content.projects]
+  const sections = [content.about, content.cases, content.experience, content.projects]
   const other = otherLocale(content.locale)
 
   return (
@@ -29,6 +30,8 @@ export function Portfolio({ content }: { content: SiteContent }) {
       >
         {content.ui.skipToContent}
       </a>
+
+      <PersonJsonLd content={content} />
 
       <div className="lg:flex lg:justify-between lg:gap-4">
         <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
@@ -44,35 +47,47 @@ export function Portfolio({ content }: { content: SiteContent }) {
             <SiteNav sections={sections} label={content.ui.navLabel} />
           </div>
 
-          <div className="mt-10 flex items-center gap-5 lg:mt-0">
-            <ul className="flex items-center gap-5">
-              {content.socials.map((social) => (
-                <li key={social.href}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block text-fg-muted transition-colors hover:text-fg-primary"
-                  >
-                    <span className="sr-only">{social.label}</span>
-                    <SocialIcon icon={social.icon} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-10 lg:mt-0">
+            <p className="mb-5 text-sm">
+              {content.contact.label}{' '}
+              <a
+                href={`mailto:${content.contact.email}`}
+                className="font-medium text-fg-primary underline underline-offset-4 transition-colors hover:text-fg-secondary"
+              >
+                {content.contact.email}
+              </a>
+            </p>
 
-            <span className="h-4 w-px bg-border" aria-hidden="true" />
+            <div className="flex items-center gap-5">
+              <ul className="flex items-center gap-5">
+                {content.socials.map((social) => (
+                  <li key={social.href}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block text-fg-muted transition-colors hover:text-fg-primary"
+                    >
+                      <span className="sr-only">{social.label}</span>
+                      <SocialIcon icon={social.icon} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
 
-            {/* A plain anchor, not next/link: the other language is a separate root layout, so the
+              <span className="h-4 w-px bg-border" aria-hidden="true" />
+
+              {/* A plain anchor, not next/link: the other language is a separate root layout, so the
                 browser has to load the document anyway. */}
-            <a
-              href={LOCALES[other].path}
-              hrefLang={other}
-              aria-label={content.ui.languageSwitch}
-              className="rounded-md border border-border px-2 py-1 text-xs font-bold tracking-widest text-fg-muted uppercase transition-colors hover:border-fg-muted hover:text-fg-primary"
-            >
-              {LOCALES[other].label}
-            </a>
+              <a
+                href={LOCALES[other].path}
+                hrefLang={other}
+                aria-label={content.ui.languageSwitch}
+                className="rounded-md border border-border px-2 py-1 text-xs font-bold tracking-widest text-fg-muted uppercase transition-colors hover:border-fg-muted hover:text-fg-primary"
+              >
+                {LOCALES[other].label}
+              </a>
+            </div>
           </div>
         </header>
 
@@ -85,36 +100,12 @@ export function Portfolio({ content }: { content: SiteContent }) {
             </div>
           </SectionShell>
 
+          <SectionShell section={content.cases}>
+            <HistoryList entries={content.cases.entries} />
+          </SectionShell>
+
           <SectionShell section={content.experience}>
-            <EntryList>
-              {content.experience.entries.map((entry) => (
-                <EntryRow key={`${entry.period}-${entry.title}`} period={entry.period}>
-                  <h3 className="text-base leading-tight font-medium text-fg-primary">
-                    {entry.company ? `${entry.title} · ${entry.company}` : entry.title}
-                  </h3>
-
-                  {entry.roles ? (
-                    <ol className="mt-1 space-y-0.5">
-                      {entry.roles.map((role) => (
-                        <li key={role.role} className="text-sm text-fg-muted">
-                          {role.role}, {role.period}
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-
-                  <div className="mt-2 space-y-2">
-                    {entry.description.map((paragraph) => (
-                      <p key={paragraph.slice(0, 32)} className="text-sm leading-normal">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-
-                  <TagList tags={entry.tags} />
-                </EntryRow>
-              ))}
-            </EntryList>
+            <HistoryList entries={content.experience.entries} />
           </SectionShell>
 
           <SectionShell section={content.projects}>
@@ -161,6 +152,41 @@ export function Portfolio({ content }: { content: SiteContent }) {
         </main>
       </div>
     </Container>
+  )
+}
+
+/** Rows of dated work: the experience list, and the cases, which share its shape. */
+function HistoryList({ entries }: { entries: ExperienceEntry[] }) {
+  return (
+    <EntryList>
+      {entries.map((entry) => (
+        <EntryRow key={`${entry.period}-${entry.title}`} period={entry.period}>
+          <h3 className="text-base leading-tight font-medium text-fg-primary">
+            {entry.company ? `${entry.title} · ${entry.company}` : entry.title}
+          </h3>
+
+          {entry.roles ? (
+            <ol className="mt-1 space-y-0.5">
+              {entry.roles.map((role) => (
+                <li key={role.role} className="text-sm text-fg-muted">
+                  {role.role}, {role.period}
+                </li>
+              ))}
+            </ol>
+          ) : null}
+
+          <div className="mt-2 space-y-2">
+            {entry.description.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)} className="text-sm leading-normal">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <TagList tags={entry.tags} />
+        </EntryRow>
+      ))}
+    </EntryList>
   )
 }
 

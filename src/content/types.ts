@@ -76,10 +76,14 @@ export interface SiteContent {
   meta: { title: string; description: string }
   hero: { name: string; role: string; tagline: string }
   about: Section & { paragraphs: string[] }
+  /** Selected work, without client names: the problem, what was done and what changed. */
+  cases: Section & { entries: ExperienceEntry[] }
   experience: Section & { entries: ExperienceEntry[] }
   projects: Section & { entries: ProjectEntry[] }
   privacy: LegalPageContent
   socials: SocialLink[]
+  /** The line next to the social icons, linked with mailto:. */
+  contact: { label: string; email: string }
   ui: {
     skipToContent: string
     /** Accessible name of the section navigation. */
